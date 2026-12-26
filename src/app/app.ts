@@ -1,7 +1,10 @@
 import { isPlatformBrowser } from '@angular/common';
 import { Component, OnInit, PLATFORM_ID, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { MatButtonModule } from '@angular/material/button';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { MatIconModule } from '@angular/material/icon';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { RequirementsApiService } from './requirements-api.service';
 import { RequirementEditorDialog, RequirementForm } from './requirement-editor-dialog';
 import {
@@ -21,7 +24,7 @@ import {
 
 @Component({
   selector: 'app-root',
-  imports: [FormsModule, MatDialogModule],
+  imports: [FormsModule, MatButtonModule, MatDialogModule, MatIconModule, MatTooltipModule],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
@@ -187,8 +190,9 @@ export class App implements OnInit {
         users: this.users(),
         auditEntries: this.auditEntries(),
       },
-      width: 'min(760px, calc(100vw - 32px))',
-      maxWidth: 'calc(100vw - 24px)',
+      width: '760px',
+      minWidth: '0',
+      maxWidth: 'calc(100vw - 32px)',
       maxHeight: '90vh',
       panelClass: 'requirement-editor-dialog',
     });

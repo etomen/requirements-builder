@@ -1,7 +1,10 @@
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CdkDrag, CdkDragHandle } from '@angular/cdk/drag-drop';
+import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { MatIconModule } from '@angular/material/icon';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import {
   RequirementAuditEntry,
   RequirementPriority,
@@ -35,7 +38,15 @@ export interface RequirementEditorDialogData {
 
 @Component({
   selector: 'app-requirement-editor-dialog',
-  imports: [CdkDrag, CdkDragHandle, FormsModule, MatDialogModule],
+  imports: [
+    CdkDrag,
+    CdkDragHandle,
+    FormsModule,
+    MatButtonModule,
+    MatDialogModule,
+    MatIconModule,
+    MatTooltipModule,
+  ],
   templateUrl: './requirement-editor-dialog.html',
   styleUrl: './requirement-editor-dialog.scss',
 })

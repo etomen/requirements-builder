@@ -5,11 +5,13 @@
 
 .dialog-form {
   display: grid;
+  min-width: 0;
   gap: 0;
 }
 
 .dialog-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
@@ -29,6 +31,12 @@
 .dialog-head h2 {
   font-size: 1.15rem;
   line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.dialog-head > div {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .eyebrow {
@@ -41,8 +49,12 @@
 
 .dialog-content {
   display: grid;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
   gap: 14px;
   padding: 0 24px 12px;
+  overflow-x: hidden;
 }
 
 label {
@@ -60,6 +72,7 @@ label span {
 input,
 select,
 textarea {
+  box-sizing: border-box;
   width: 100%;
   border: 1px solid #c9d0dc;
   border-radius: 6px;
@@ -77,26 +90,6 @@ textarea {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
-}
-
-button {
-  min-height: 2.5rem;
-  border: 0;
-  border-radius: 6px;
-  padding: 0 0.9rem;
-  cursor: pointer;
-  font: inherit;
-  font-weight: 700;
-}
-
-.primary {
-  background: #275efe;
-  color: white;
-}
-
-.secondary {
-  background: #e2e7f0;
-  color: #1d2433;
 }
 
 .audit {
@@ -118,12 +111,24 @@ button {
 }
 
 footer[mat-dialog-actions] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
   padding: 12px 24px 20px;
 }
 
 @media (max-width: 640px) {
   .dialog-head {
     align-items: flex-start;
+    padding-inline: 12px;
+  }
+
+  .dialog-content {
+    padding-inline: 12px;
+  }
+
+  footer[mat-dialog-actions] {
+    padding-inline: 12px;
   }
 
   .form-grid {

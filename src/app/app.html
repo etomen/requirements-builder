@@ -4,7 +4,16 @@
       <p class="eyebrow">RequirementsBuilder</p>
       <h1>Requirements workspace</h1>
     </div>
-    <button type="button" class="primary" (click)="newRequirement()">New</button>
+    <button
+      type="button"
+      mat-flat-button
+      class="filled-action-button primary"
+      aria-label="New requirement"
+      (click)="newRequirement()"
+    >
+      <mat-icon fontSet="material-symbols-rounded">add</mat-icon>
+      <span class="button-label">New requirement</span>
+    </button>
   </header>
 
   @if (errorMessage()) {
@@ -63,7 +72,16 @@
       />
     </label>
 
-    <button type="button" class="secondary" (click)="searchRequirements(true)">Apply</button>
+    <button
+      type="button"
+      mat-flat-button
+      class="filled-action-button primary"
+      aria-label="Apply filters"
+      (click)="searchRequirements(true)"
+    >
+      <mat-icon fontSet="material-symbols-rounded">search</mat-icon>
+      <span class="button-label">Apply filters</span>
+    </button>
   </section>
 
   <section class="summary" aria-label="Search result summary">
@@ -118,22 +136,35 @@
           }
 
           <div class="row-actions">
-            <button type="button" class="text" (click)="editRequirement(requirement); $event.stopPropagation()">
-              Edit
+            <button
+              type="button"
+              mat-flat-button
+              class="filled-action-button primary"
+              aria-label="Edit requirement"
+              (click)="editRequirement(requirement); $event.stopPropagation()"
+            >
+              <mat-icon fontSet="material-symbols-rounded">edit</mat-icon>
+              <span class="button-label">Edit</span>
             </button>
             <button
               type="button"
-              class="text"
+              mat-flat-button
+              class="filled-action-button primary"
+              aria-label="Archive requirement"
               (click)="archiveRequirement(requirement); $event.stopPropagation()"
             >
-              Archive
+              <mat-icon fontSet="material-symbols-rounded">archive</mat-icon>
+              <span class="button-label">Archive</span>
             </button>
             <button
               type="button"
-              class="danger"
+              mat-flat-button
+              class="filled-action-button primary"
+              aria-label="Delete requirement"
               (click)="deleteRequirement(requirement); $event.stopPropagation()"
             >
-              Delete
+              <mat-icon fontSet="material-symbols-rounded">delete</mat-icon>
+              <span class="button-label">Delete</span>
             </button>
           </div>
         </article>

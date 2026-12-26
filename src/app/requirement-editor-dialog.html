@@ -10,8 +10,15 @@
       <p class="eyebrow">{{ data.editing ? 'Editing' : 'Create' }}</p>
       <h2>{{ data.editing ? data.form.title || 'Requirement' : 'New requirement' }}</h2>
     </div>
-    <button type="button" class="secondary" aria-label="Close editor" (click)="close()">
-      Close
+    <button
+      type="button"
+      mat-flat-button
+      class="filled-action-button primary"
+      aria-label="Close editor"
+      (click)="close()"
+    >
+      <mat-icon fontSet="material-symbols-rounded">close</mat-icon>
+      <span class="button-label">Close editor</span>
     </button>
   </header>
 
@@ -106,9 +113,24 @@
   </div>
 
   <footer mat-dialog-actions align="end">
-    <button type="button" class="secondary" (click)="close()">Cancel</button>
-    <button type="submit" class="primary">
-      {{ data.editing ? 'Save changes' : 'Create requirement' }}
+    <button
+      type="button"
+      mat-flat-button
+      class="filled-action-button primary"
+      aria-label="Cancel"
+      (click)="close()"
+    >
+      <mat-icon fontSet="material-symbols-rounded">close</mat-icon>
+      <span class="button-label">Cancel</span>
+    </button>
+    <button
+      type="submit"
+      mat-flat-button
+      class="filled-action-button primary"
+      [attr.aria-label]="data.editing ? 'Save changes' : 'Create requirement'"
+    >
+      <mat-icon fontSet="material-symbols-rounded">{{ data.editing ? 'save' : 'add' }}</mat-icon>
+      <span class="button-label">{{ data.editing ? 'Save changes' : 'Create requirement' }}</span>
     </button>
   </footer>
 </form>
